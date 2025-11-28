@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Your Complaints</h3>
+<a href="/submit" class="btn btn-success mb-3">Submit New</a>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Category</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for c in complaints %}
+        <tr>
+            <td>{{c['id']}}</td>
+            <td>{{c['category']}}</td>
+            <td>{{c['status']}}</td>
+            <td>{{c['created_at']}}</td>
+            <td>
+                <a href="/complaint/{{c['id']}}" class="btn btn-sm btn-primary">View</a>
+                <form method="post" action="{{ url_for('delete_complaint', cid=c['id']) }}" style="display:inline" onsubmit="return confirm('Delete this complaint?');">
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No complaints yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Complaint #{{comp['id']}}</h3>
+<p><strong>Student:</strong> {{comp['student_name']}} ({{comp['student_email']}})</p>
+<p><strong>Category:</strong> {{comp['category']}}</p>
+<p><strong>Description:</strong> {{comp['description']}}</p>
+{% if comp['image'] %}
+    <p><strong>Image:</strong><br><img src="/uploads/{{comp['image']}}" style="max-width:400px"></p>
+{% endif %}
+<p><strong>Status:</strong> {{comp['status']}}</p>
+{% if comp['admin_comment'] %}
+<p><strong>Admin comment:</strong> {{comp['admin_comment']}}</p>
+{% endif %}
+
+{% if session.role == 'admin' %}
+<hr>
+<form method="post">
+    <div class="mb-3">
+        <label>Status</label>
+        <select name="status" class="form-select">
+            <option {% if comp['status']=='Pending' %}selected{% endif %}>Pending</option>
+            <option {% if comp['status']=='In Progress' %}selected{% endif %}>In Progress</option>
+            <option {% if comp['status']=='Resolved' %}selected{% endif %}>Resolved</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <textarea name="admin_comment" class="form-control" rows="3" placeholder="Comment">{{comp['admin_comment']}}</textarea>
+    </div>
+    <button class="btn btn-success">Update</button>
+</form>
+{% endif %}
+
+{% if session.role == 'admin' or comp['student_id'] == session.user_id %}
+<form method="post" action="{{ url_for('delete_complaint', cid=comp['id']) }}" onsubmit="return confirm('Delete this complaint?');" style="margin-top:1rem">
+    <button class="btn btn-danger">Delete Complaint</button>
+</form>
+{% endif %}
+
+{% endblock %}
